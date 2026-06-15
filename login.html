@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – Campus Lost &amp; Found</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <style>
+    body { background: #f0f4ff; min-height: 100vh; display: flex; align-items: center; }
+    .login-card { max-width: 430px; width: 100%; }
+    .brand-header { background: #1a3a5c; color: #fff; border-radius: 12px 12px 0 0; padding: 2rem; text-align: center; }
+    .brand-header i { font-size: 2.5rem; }
+    .role-btn { cursor: pointer; border: 2px solid #dee2e6; border-radius: 10px; padding: 1rem; transition: all .2s; }
+    .role-btn:hover { border-color: #1a3a5c; background: #f0f4ff; }
+    .role-btn input[type=radio]:checked ~ * { color: #1a3a5c; }
+    input[type=radio]:checked + .role-btn { border-color: #1a3a5c; background: #e8eeff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="login-card mx-auto shadow-lg rounded-3 overflow-hidden">
+      <div class="brand-header">
+        <i class="bi bi-search-heart d-block mb-2"></i>
+        <h4 class="mb-0 fw-bold">Campus Lost &amp; Found</h4>
+        <p class="mb-0 opacity-75 small mt-1">Sign in to your account</p>
+      </div>
+      <div class="card-body bg-white p-4">
+        <div id="errorAlert" class="alert alert-danger d-none" role="alert"></div>
+
+        <p class="text-muted small mb-3 fw-semibold">I am logging in as:</p>
+        <div class="d-flex gap-3 mb-4">
+          <label class="flex-fill text-center">
+            <input type="radio" name="role" id="roleAdmin" value="admin" class="d-none" />
+            <div class="role-btn" id="roleAdminBox">
+              <i class="bi bi-shield-lock-fill fs-3 d-block mb-1 text-warning"></i>
+              <span class="fw-semibold d-block">Admin</span>
+              <small class="text-muted">Manage items</small>
+            </div>
+          </label>
+          <label class="flex-fill text-center">
+            <input type="radio" name="role" id="roleUser" value="user" class="d-none" checked />
+            <div class="role-btn" id="roleUserBox">
+              <i class="bi bi-person-circle fs-3 d-block mb-1 text-primary"></i>
+              <span class="fw-semibold d-block">Student / User</span>
+              <small class="text-muted">Browse items</small>
+            </div>
+          </label>
+        </div>
+
+        <form id="loginForm">
+          <div class="mb-3">
+            <label for="username" class="form-label fw-semibold">Username</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input type="text" id="username" class="form-control" placeholder="Enter username" required autocomplete="username" />
+            </div>
+          </div>
+          <div class="mb-4">
+            <label for="password" class="form-label fw-semibold">Password</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input type="password" id="password" class="form-control" placeholder="Enter password" required autocomplete="current-password" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Sign In
+          </button>
+        </form>
+
+        <div id="adminHint" class="alert alert-warning mt-3 small d-none">
+          <i class="bi bi-info-circle me-1"></i>
+          Default admin credentials: <strong>admin</strong> / <strong>admin123</strong>
+        </div>
+
+        <hr class="my-3" />
+
+        <div id="registerLink" class="text-center small">
+          Don't have an account?
+          <a href="/register.html" class="text-decoration-none fw-semibold">Create one here</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/js/login.js"></script>
+  <script>
+    const roleAdminInput = document.getElementById('roleAdmin');
+    const roleUserInput = document.getElementById('roleUser');
+    const roleAdminBox = document.getElementById('roleAdminBox');
+    const roleUserBox = document.getElementById('roleUserBox');
+    const adminHint = document.getElementById('adminHint');
+    const registerLink = document.getElementById('registerLink');
+
+    function updateStyles() {
+      if (roleAdminInput.checked) {
+        roleAdminBox.style.borderColor = '#1a3a5c';
+        roleAdminBox.style.background = '#e8eeff';
+        roleUserBox.style.borderColor = '#dee2e6';
+        roleUserBox.style.background = '';
+        adminHint.classList.remove('d-none');
+        registerLink.classList.add('d-none');
+      } else {
+        roleUserBox.style.borderColor = '#1a3a5c';
+        roleUserBox.style.background = '#e8eeff';
+        roleAdminBox.style.borderColor = '#dee2e6';
+        roleAdminBox.style.background = '';
+        adminHint.classList.add('d-none');
+        registerLink.classList.remove('d-none');
+      }
+    }
+
+    roleAdminInput.addEventListener('change', updateStyles);
+    roleUserInput.addEventListener('change', updateStyles);
+    updateStyles();
+  </script>
+</body>
+</html>

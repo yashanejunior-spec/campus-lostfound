@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost &amp; Found</title>
+</head>
+<body>
+  <script type="module">
+    import { getSession } from '/js/storage.js';
+    const session = getSession();
+    if (!session.loggedIn) {
+      window.location.replace('/login.html');
+    } else if (session.role === 'admin') {
+      window.location.replace('/admin.html');
+    } else {
+      window.location.replace('/user.html');
+    }
+  </script>
+</body>
+</html>
