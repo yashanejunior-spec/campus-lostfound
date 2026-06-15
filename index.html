@@ -7,14 +7,14 @@
 </head>
 <body>
   <script type="module">
-    import { getSession } from '/js/storage.js';
+    import { getSession } from './js/storage.js';
     const session = getSession();
     if (!session.loggedIn) {
-      window.location.replace('/login.html');
+      window.location.replace('./login.html');
     } else if (session.role === 'admin') {
-      window.location.replace('/admin.html');
+      window.location.replace('./admin.html');
     } else {
-      window.location.replace('/user.html');
+      window.location.replace('./user.html');
     }
   </script>
 </body>
